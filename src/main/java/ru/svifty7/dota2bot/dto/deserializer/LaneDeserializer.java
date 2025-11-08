@@ -1,0 +1,17 @@
+package ru.svifty7.dota2bot.dto.deserializer;
+
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import ru.svifty7.dota2bot.enums.Lane;
+
+import java.io.IOException;
+
+public class LaneDeserializer extends JsonDeserializer<Lane> {
+
+    @Override
+    public Lane deserialize(JsonParser parser, DeserializationContext context) throws IOException {
+        String value = parser.getValueAsString();
+        return Lane.fromValue(value);
+    }
+}

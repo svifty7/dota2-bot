@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - preConditions:
+      - dbms:
+          type: postgresql
+
+  - includeAll:
+      path: changes
+      relativeToChangelogFile: true
+      errorIfMissingOrEmpty: true

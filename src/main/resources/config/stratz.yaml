@@ -1,0 +1,4 @@
+stratz:
+  api:
+    token: ${STRATZ_API_TOKEN:}
+    url: https://api.stratz.com/graphql

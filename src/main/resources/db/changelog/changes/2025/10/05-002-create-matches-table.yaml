@@ -1,0 +1,68 @@
+databaseChangeLog:
+  - changeSet:
+      id: 05-002-create-matches-table
+      author: svifty7
+      changes:
+        - createTable:
+            tableName: matches
+            columns:
+              - column:
+                  name: match_id
+                  type: bigint
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: start_time
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: end_time
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+              - column:
+                  name: duration
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: radiant_win
+                  type: boolean
+                  constraints:
+                    nullable: false
+              - column:
+                  name: game_mode
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: lobby_type
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: analysis_outcome
+                  type: varchar
+              - column:
+                  name: top_lane_outcome
+                  type: varchar
+              - column:
+                  name: mid_lane_outcome
+                  type: varchar
+              - column:
+                  name: bottom_lane_outcome
+                  type: varchar
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: current_timestamp
+        - createIndex:
+            tableName: matches
+            indexName: idx_matches_start_time
+            columns:
+              - column:
+                  name: start_time

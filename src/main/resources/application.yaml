@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: dota2-bot
+
+  config:
+    import:
+      - config/datasource.yaml
+      - config/stratz.yaml
+      - config/telegram.yaml
+
+logging:
+  level:
+    root: INFO
+    ru.svifty7.dota2bot: DEBUG
+    liquibase: INFO
+    org.hibernate.SQL: WARN
+    org.springframework.jdbc: WARN
+
+lombok:
+  addLombokGeneratedAnnotation: true
+  anyConstructor:
+    addConstructorProperties: true

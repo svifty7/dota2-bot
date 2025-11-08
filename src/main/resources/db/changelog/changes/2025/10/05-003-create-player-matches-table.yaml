@@ -1,0 +1,178 @@
+databaseChangeLog:
+  - changeSet:
+      id: 05-003-create-player-matches-table
+      author: svifty7
+      changes:
+        - createTable:
+            tableName: player_matches
+            columns:
+              - column:
+                  name: uuid
+                  type: uuid
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+                  defaultValueComputed: gen_random_uuid()
+              - column:
+                  name: account_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: match_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: hero_id
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_radiant
+                  type: boolean
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_victory
+                  type: boolean
+              - column:
+                  name: lane
+                  type: varchar
+              - column:
+                  name: position
+                  type: varchar
+              - column:
+                  name: lane_role
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: kills
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: deaths
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: assists
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: last_hits
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: denies
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: gpm
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: networth
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: xpm
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: level
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "1"
+              - column:
+                  name: gold
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: gold_spent
+                  type: integer
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: hero_damage
+                  type: bigint
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: tower_damage
+                  type: bigint
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: hero_healing
+                  type: bigint
+                  constraints:
+                    nullable: false
+                  defaultValueNumeric: "0"
+              - column:
+                  name: feeding
+                  type: boolean
+              - column:
+                  name: performance
+                  type: integer
+              - column:
+                  name: award
+                  type: varchar
+              - column:
+                  name: created_at
+                  type: timestamp with time zone
+                  constraints:
+                    nullable: false
+                  defaultValueComputed: current_timestamp
+        - addForeignKeyConstraint:
+            baseTableName: player_matches
+            baseColumnNames: account_id
+            referencedTableName: players
+            referencedColumnNames: account_id
+            constraintName: fk_player_matches_account_id
+        - addForeignKeyConstraint:
+            baseTableName: player_matches
+            baseColumnNames: match_id
+            referencedTableName: matches
+            referencedColumnNames: match_id
+            constraintName: fk_player_matches_match_id
+        - createIndex:
+            tableName: player_matches
+            indexName: idx_player_matches_account_id
+            columns:
+              - column:
+                  name: account_id
+        - createIndex:
+            tableName: player_matches
+            indexName: idx_player_matches_match_id
+            columns:
+              - column:
+                  name: match_id
+        - createIndex:
+            tableName: player_matches
+            indexName: idx_player_matches_created_at
+            columns:
+              - column:
+                  name: created_at
